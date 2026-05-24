@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CloudCraft — Consultoría Cloud e Infraestructura TI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0A0E1A;
+  --navy2: #111827;
+  --blue: #1D4ED8;
+  --blue-light: #3B82F6;
+  --cyan: #06B6D4;
+  --cyan-dim: rgba(6,182,212,0.12);
+  --white: #F8FAFF;
+  --muted: #94A3B8;
+  --card: rgba(255,255,255,0.04);
+  --border: rgba(255,255,255,0.08);
+  --accent: #F59E0B;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--navy);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── CURSOR GLOW ── */
+.cursor-glow {
+  position: fixed; width: 400px; height: 400px;
+  border-radius: 50%; pointer-events: none; z-index: 0;
+  background: radial-gradient(circle, rgba(29,78,216,0.15) 0%, transparent 70%);
+  transform: translate(-50%,-50%);
+  transition: left 0.6s ease, top 0.6s ease;
+}
+
+/* ── GRID TEXTURE ── */
+body::before {
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:100;
+  padding: 20px 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(10,14,26,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px; font-weight: 800;
+  letter-spacing: -0.5px;
+}
+.nav-logo span { color: var(--cyan); }
+.nav-links { display:flex; gap:36px; list-style:none; }
+.nav-links a {
+  color: var(--muted); text-decoration:none;
+  font-size: 14px; font-weight:500; letter-spacing:0.02em;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-cta {
+  background: var(--blue);
+  color: var(--white); text-decoration:none;
+  padding: 9px 22px; border-radius: 8px;
+  font-size: 14px; font-weight: 500;
+  transition: background 0.2s, transform 0.2s;
+}
+.nav-cta:hover { background: var(--blue-light); transform: translateY(-1px); }
+
+/* ── HERO ── */
+.hero {
+  position: relative; z-index:1;
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 120px 60px 80px;
+  text-align: center;
+  overflow: hidden;
+}
+.hero-orb {
+  position: absolute; border-radius: 50%; filter: blur(120px);
+  pointer-events: none;
+}
+.orb1 { width:600px; height:600px; top:-100px; left:-150px; background: rgba(29,78,216,0.25); animation: float1 8s ease-in-out infinite; }
+.orb2 { width:500px; height:500px; bottom:-100px; right:-100px; background: rgba(6,182,212,0.2); animation: float2 10s ease-in-out infinite; }
+.orb3 { width:300px; height:300px; top:50%; left:50%; transform:translate(-50%,-50%); background: rgba(245,158,11,0.08); }
+
+@keyframes float1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(30px,-20px)} }
+@keyframes float2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-20px,30px)} }
+
+.hero-badge {
+  display: inline-flex; align-items:center; gap:8px;
+  background: var(--cyan-dim); border: 1px solid rgba(6,182,212,0.3);
+  padding: 7px 18px; border-radius: 100px;
+  font-size: 13px; color: var(--cyan); font-weight:500;
+  margin-bottom: 32px;
+  animation: fadeUp 0.8s ease both;
+}
+.badge-dot { width:6px; height:6px; border-radius:50%; background:var(--cyan); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1; transform:scale(1)} 50%{opacity:0.5; transform:scale(1.5)} }
+
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(48px, 7vw, 86px);
+  font-weight: 800; line-height: 1.05;
+  letter-spacing: -2px;
+  animation: fadeUp 0.8s 0.1s ease both;
+}
+.hero h1 .line2 { display:block; }
+.hero h1 .accent { color: var(--cyan); position:relative; }
+.hero h1 .accent::after {
+  content:''; position:absolute; bottom:-4px; left:0; right:0; height:3px;
+  background: linear-gradient(90deg, var(--cyan), transparent);
+}
+
+.hero-sub {
+  max-width: 580px; margin: 28px auto 0;
+  font-size: 18px; color: var(--muted); font-weight: 300;
+  line-height: 1.7;
+  animation: fadeUp 0.8s 0.2s ease both;
+}
+
+.hero-actions {
+  display:flex; gap:16px; justify-content:center; flex-wrap:wrap;
+  margin-top: 44px;
+  animation: fadeUp 0.8s 0.3s ease both;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--blue), var(--cyan));
+  color: var(--white); text-decoration:none;
+  padding: 14px 32px; border-radius: 10px;
+  font-size: 15px; font-weight: 500;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 0 40px rgba(29,78,216,0.4);
+}
+.btn-primary:hover { transform:translateY(-2px); box-shadow:0 0 60px rgba(29,78,216,0.6); }
+.btn-secondary {
+  background: var(--card); border: 1px solid var(--border);
+  color: var(--white); text-decoration:none;
+  padding: 14px 32px; border-radius: 10px;
+  font-size: 15px; font-weight: 500;
+  transition: background 0.2s, transform 0.2s;
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.08); transform:translateY(-2px); }
+
+.hero-stats {
+  display:flex; gap:48px; justify-content:center; flex-wrap:wrap;
+  margin-top: 72px; padding-top: 48px;
+  border-top: 1px solid var(--border);
+  animation: fadeUp 0.8s 0.4s ease both;
+}
+.stat { text-align:center; }
+.stat-num {
+  font-family:'Syne',sans-serif; font-size:36px; font-weight:800;
+  background: linear-gradient(135deg, var(--white), var(--cyan));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+.stat-label { font-size:13px; color:var(--muted); margin-top:4px; }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── SECTIONS ── */
+section { position:relative; z-index:1; }
+
+.section-tag {
+  display:inline-block;
+  font-size:11px; font-weight:600; letter-spacing:0.15em; text-transform:uppercase;
+  color:var(--cyan); margin-bottom:16px;
+}
+.section-title {
+  font-family:'Syne',sans-serif; font-size:clamp(32px,4vw,48px);
+  font-weight:800; line-height:1.1; letter-spacing:-1px;
+}
+.section-sub {
+  font-size:17px; color:var(--muted); font-weight:300;
+  max-width:560px; line-height:1.7; margin-top:16px;
+}
+
+/* ── SOBRE NOSOTROS ── */
+#nosotros {
+  padding: 120px 60px;
+  display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center;
+  max-width: 1200px; margin:0 auto;
+}
+.about-text {}
+.about-values {
+  display:grid; grid-template-columns:1fr 1fr; gap:16px;
+}
+.value-card {
+  background: var(--card); border:1px solid var(--border); border-radius:12px;
+  padding:20px;
+  transition: border-color 0.2s, background 0.2s;
+}
+.value-card:hover { border-color: rgba(6,182,212,0.3); background:rgba(6,182,212,0.04); }
+.value-icon { font-size:24px; margin-bottom:10px; }
+.value-title { font-family:'Syne',sans-serif; font-size:15px; font-weight:700; margin-bottom:6px; }
+.value-desc { font-size:13px; color:var(--muted); line-height:1.6; }
+
+/* ── EQUIPO ── */
+#equipo {
+  padding: 120px 60px;
+  background: linear-gradient(180deg, transparent, rgba(29,78,216,0.05), transparent);
+}
+.equipo-inner { max-width:1200px; margin:0 auto; }
+.equipo-header { text-align:center; margin-bottom:64px; }
+.equipo-grid {
+  display:grid; grid-template-columns:repeat(4,1fr); gap:24px;
+}
+.member-card {
+  background: var(--card); border:1px solid var(--border); border-radius:16px;
+  padding:32px 24px; text-align:center;
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+  position:relative; overflow:hidden;
+}
+.member-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+  opacity:0; transition:opacity 0.3s;
+}
+.member-card:hover { transform:translateY(-6px); border-color:rgba(6,182,212,0.3); box-shadow:0 20px 60px rgba(0,0,0,0.4); }
+.member-card:hover::before { opacity:1; }
+
+.member-avatar {
+  width:72px; height:72px; border-radius:50%; margin:0 auto 16px;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Syne',sans-serif; font-size:22px; font-weight:800;
+  color:var(--white);
+}
+.av-1 { background:linear-gradient(135deg,#1D4ED8,#06B6D4); }
+.av-2 { background:linear-gradient(135deg,#7C3AED,#DB2777); }
+.av-3 { background:linear-gradient(135deg,#059669,#0891B2); }
+.av-4 { background:linear-gradient(135deg,#D97706,#DC2626); }
+
+.member-name { font-family:'Syne',sans-serif; font-size:16px; font-weight:700; margin-bottom:6px; }
+.member-role {
+  font-size:12px; color:var(--cyan); font-weight:600;
+  letter-spacing:0.08em; text-transform:uppercase; margin-bottom:12px;
+}
+.member-desc { font-size:13px; color:var(--muted); line-height:1.6; }
+
+/* ── PROYECTO ── */
+#proyecto { padding: 120px 60px; max-width:1200px; margin:0 auto; }
+.proyecto-header { margin-bottom:64px; }
+.proyecto-grid { display:grid; grid-template-columns:1fr 1fr; gap:32px; }
+
+.proyecto-main {
+  grid-column:1/-1;
+  background: linear-gradient(135deg, rgba(29,78,216,0.1), rgba(6,182,212,0.05));
+  border:1px solid rgba(29,78,216,0.3); border-radius:20px;
+  padding:48px;
+  display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center;
+}
+.proyecto-tag {
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.3);
+  padding:5px 14px; border-radius:100px;
+  font-size:12px; color:var(--accent); font-weight:600;
+  text-transform:uppercase; letter-spacing:0.1em;
+  margin-bottom:20px;
+}
+.proyecto-title {
+  font-family:'Syne',sans-serif; font-size:32px; font-weight:800;
+  line-height:1.1; margin-bottom:16px;
+}
+.proyecto-desc { font-size:15px; color:var(--muted); line-height:1.7; margin-bottom:24px; }
+.proyecto-link {
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--blue); color:var(--white); text-decoration:none;
+  padding:12px 24px; border-radius:8px; font-size:14px; font-weight:500;
+  transition:background 0.2s, transform 0.2s;
+}
+.proyecto-link:hover { background:var(--blue-light); transform:translateY(-1px); }
+.proyecto-link-ghost {
+  display:inline-flex; align-items:center; gap:8px; margin-left:12px;
+  background:var(--card); border:1px solid var(--border);
+  color:var(--white); text-decoration:none;
+  padding:12px 24px; border-radius:8px; font-size:14px; font-weight:500;
+  transition:background 0.2s;
+}
+.proyecto-link-ghost:hover { background:rgba(255,255,255,0.08); }
+
+.stack-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.stack-item {
+  background:rgba(255,255,255,0.04); border:1px solid var(--border);
+  border-radius:10px; padding:14px 16px;
+  display:flex; align-items:center; gap:10px;
+}
+.stack-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+.s-blue { background:var(--blue-light); }
+.s-cyan { background:var(--cyan); }
+.s-green { background:#10B981; }
+.s-orange { background:#F59E0B; }
+.s-purple { background:#8B5CF6; }
+.s-red { background:#EF4444; }
+.stack-name { font-size:13px; font-weight:500; }
+.stack-type { font-size:11px; color:var(--muted); }
+
+.arch-card {
+  background:var(--card); border:1px solid var(--border); border-radius:16px; padding:32px;
+  transition:border-color 0.2s, transform 0.2s;
+}
+.arch-card:hover { border-color:rgba(6,182,212,0.3); transform:translateY(-3px); }
+.arch-icon { font-size:28px; margin-bottom:14px; }
+.arch-title { font-family:'Syne',sans-serif; font-size:18px; font-weight:700; margin-bottom:8px; }
+.arch-desc { font-size:14px; color:var(--muted); line-height:1.6; margin-bottom:16px; }
+.arch-items { list-style:none; display:flex; flex-direction:column; gap:6px; }
+.arch-items li {
+  font-size:13px; color:var(--muted); padding-left:16px; position:relative;
+}
+.arch-items li::before { content:'—'; position:absolute; left:0; color:var(--cyan); }
+
+/* ── NORMAS ── */
+#normas {
+  padding: 120px 60px;
+  background: linear-gradient(180deg, transparent, rgba(6,182,212,0.03), transparent);
+}
+.normas-inner { max-width:1200px; margin:0 auto; }
+.normas-header { text-align:center; margin-bottom:64px; }
+.normas-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.norma-card {
+  background:var(--card); border:1px solid var(--border); border-radius:16px; padding:32px;
+  transition:transform 0.3s, border-color 0.3s;
+}
+.norma-card:hover { transform:translateY(-4px); border-color:rgba(6,182,212,0.3); }
+.norma-badge {
+  display:inline-block; padding:4px 12px; border-radius:6px;
+  font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;
+  margin-bottom:16px;
+}
+.nb-green { background:rgba(16,185,129,0.15); color:#10B981; }
+.nb-blue  { background:rgba(59,130,246,0.15); color:#60A5FA; }
+.nb-orange { background:rgba(245,158,11,0.15); color:#F59E0B; }
+.norma-title { font-family:'Syne',sans-serif; font-size:18px; font-weight:700; margin-bottom:8px; }
+.norma-desc { font-size:14px; color:var(--muted); line-height:1.7; margin-bottom:20px; }
+.norma-controls { display:flex; flex-direction:column; gap:8px; }
+.norma-ctrl {
+  display:flex; align-items:center; gap:10px;
+  font-size:13px; color:var(--muted);
+}
+.ctrl-check {
+  width:18px; height:18px; border-radius:4px; flex-shrink:0;
+  background:rgba(16,185,129,0.2); border:1px solid rgba(16,185,129,0.4);
+  display:flex; align-items:center; justify-content:center;
+  font-size:10px; color:#10B981;
+}
+
+/* ── CONTACTO ── */
+#contacto { padding:120px 60px; max-width:800px; margin:0 auto; text-align:center; }
+.contact-card {
+  background:linear-gradient(135deg,rgba(29,78,216,0.1),rgba(6,182,212,0.05));
+  border:1px solid rgba(29,78,216,0.3); border-radius:24px; padding:64px;
+}
+.contact-title { font-family:'Syne',sans-serif; font-size:40px; font-weight:800; margin-bottom:16px; line-height:1.1; }
+.contact-sub { font-size:17px; color:var(--muted); margin-bottom:48px; line-height:1.7; }
+.contact-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; text-align:left; margin-bottom:40px; }
+.contact-item {
+  background:rgba(255,255,255,0.04); border:1px solid var(--border); border-radius:12px; padding:20px;
+}
+.contact-label { font-size:11px; color:var(--cyan); font-weight:600; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:6px; }
+.contact-value { font-size:14px; font-weight:500; }
+
+/* ── FOOTER ── */
+footer {
+  border-top:1px solid var(--border);
+  padding: 40px 60px;
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;
+}
+.footer-logo { font-family:'Syne',sans-serif; font-size:18px; font-weight:800; }
+.footer-logo span { color:var(--cyan); }
+.footer-text { font-size:13px; color:var(--muted); }
+.footer-links { display:flex; gap:24px; }
+.footer-links a { font-size:13px; color:var(--muted); text-decoration:none; transition:color 0.2s; }
+.footer-links a:hover { color:var(--white); }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width:6px; }
+::-webkit-scrollbar-track { background:var(--navy); }
+::-webkit-scrollbar-thumb { background:rgba(255,255,255,0.1); border-radius:3px; }
+::-webkit-scrollbar-thumb:hover { background:rgba(255,255,255,0.2); }
+
+/* ── REVEAL ANIMATION ── */
+.reveal {
+  opacity:0; transform:translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width:900px) {
+  nav { padding:16px 24px; }
+  .nav-links { display:none; }
+  .hero { padding:100px 24px 60px; }
+  #nosotros { padding:80px 24px; grid-template-columns:1fr; gap:48px; }
+  #equipo { padding:80px 24px; }
+  .equipo-grid { grid-template-columns:repeat(2,1fr); }
+  #proyecto { padding:80px 24px; }
+  .proyecto-main { grid-template-columns:1fr; gap:32px; }
+  .proyecto-grid { grid-template-columns:1fr; }
+  #normas { padding:80px 24px; }
+  .normas-grid { grid-template-columns:1fr; }
+  #contacto { padding:80px 24px; }
+  .contact-card { padding:40px 24px; }
+  .contact-grid { grid-template-columns:1fr; }
+  footer { padding:32px 24px; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor-glow" id="glow"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Cloud<span>Craft</span></div>
+  <ul class="nav-links">
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#equipo">Equipo</a></li>
+    <li><a href="#proyecto">Proyecto</a></li>
+    <li><a href="#normas">Cumplimiento</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="#proyecto" class="nav-cta">Ver proyecto →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="hero-orb orb3"></div>
+  <div style="position:relative;z-index:2;">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Startup de consultoría cloud · Cloud Summit UPTC · Grupo 6
+    </div>
+    <h1>
+      Infraestructura cloud
+      <span class="line2">para el <span class="accent">futuro digital</span></span>
+      <span class="line2">de Colombia</span>
+    </h1>
+    <p class="hero-sub">
+      Diseñamos arquitecturas híbridas escalables, seguras y regulatoriamente
+      sólidas para empresas colombianas que quieren crecer sin perder el control.
+    </p>
+    <div class="hero-actions">
+      <a href="#proyecto" class="btn-primary">Nuestro proyecto ↓</a>
+      <a href="https://github.com/CamiloAcosta44/cloud-summit-uptc-tiendas-paipa" target="_blank" class="btn-secondary">Ver en GitHub</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">3</div>
+        <div class="stat-label">VMs / LXCs desplegados</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">99.5%</div>
+        <div class="stat-label">Disponibilidad objetivo</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">$54M</div>
+        <div class="stat-label">Ahorro proyectado 3 años</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">6</div>
+        <div class="stat-label">Normas cubiertas</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section id="nosotros">
+  <div class="about-text reveal">
+    <span class="section-tag">Quiénes somos</span>
+    <h2 class="section-title">Consultoría cloud<br>con visión boyacense</h2>
+    <p class="section-sub">
+      CloudCraft es una startup académica fundada en Tunja, Boyacá, en abril de 2026,
+      en el marco del Cloud Summit UPTC. Somos cuatro ingenieros de sistemas que
+      creemos que las PyMEs colombianas merecen infraestructura de nivel empresarial,
+      sin costos de nivel empresarial.
+    </p>
+    <p class="section-sub" style="margin-top:16px;">
+      Nuestro primer proyecto demuestra que es posible llevar un e-commerce boyacense
+      a la nube híbrida con presupuesto de PyME, cumplimiento legal total y arquitectura
+      que escala hasta cinco veces en picos de demanda.
+    </p>
+  </div>
+  <div class="about-values reveal">
+    <div class="value-card">
+      <div class="value-icon">⚡</div>
+      <div class="value-title">Escalabilidad</div>
+      <div class="value-desc">Arquitecturas que crecen con el negocio sin rediseño. De 100 a 10.000 usuarios con los mismos componentes.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">🔒</div>
+      <div class="value-title">Seguridad</div>
+      <div class="value-desc">Datos soberanos en Colombia. HTTPS, WAF, cifrado en tránsito y cumplimiento Ley 1581.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">💰</div>
+      <div class="value-title">Optimización</div>
+      <div class="value-desc">De CapEx a OpEx. Reducimos el costo total de propiedad hasta un 40% en tres años.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">🔄</div>
+      <div class="value-title">Continuidad</div>
+      <div class="value-desc">Backups verificados, réplica geográfica y plan de recuperación ante desastres demostrable.</div>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPO -->
+<section id="equipo">
+  <div class="equipo-inner">
+    <div class="equipo-header reveal">
+      <span class="section-tag">El equipo</span>
+      <h2 class="section-title">Cuatro roles, un objetivo</h2>
+      <p class="section-sub" style="margin:16px auto 0;">
+        Fundadores de CloudCraft, constituida el 20 de abril de 2026 en Tunja, Boyacá.
+      </p>
+    </div>
+    <div class="equipo-grid reveal">
+      <div class="member-card">
+        <div class="member-avatar av-1">CP</div>
+        <div class="member-name">César David Pérez Fonseca</div>
+        <div class="member-role">Gerente del Proyecto</div>
+        <div class="member-desc">Coordinación general, gestión del proyecto y comunicación con el cliente. Lidera la planificación y entrega de resultados.</div>
+      </div>
+      <div class="member-card">
+        <div class="member-avatar av-2">SV</div>
+        <div class="member-name">Samuel David Vargas Millan</div>
+        <div class="member-role">CTO — Arquitecto Cloud</div>
+        <div class="member-desc">Diseño de la arquitectura cloud híbrida y toma de decisiones técnicas. Responsable del stack tecnológico y los patrones de infraestructura.</div>
+      </div>
+      <div class="member-card">
+        <div class="member-avatar av-3">BB</div>
+        <div class="member-name">Brayan Julián Barrantes Medina</div>
+        <div class="member-role">Ingeniero Cloud</div>
+        <div class="member-desc">Implementación, automatización y despliegue de la infraestructura. Responsable del código, los scripts y la integración de todos los componentes.</div>
+      </div>
+      <div class="member-card">
+        <div class="member-avatar av-4">CA</div>
+        <div class="member-name">Camilo Andres Acosta Bernal</div>
+        <div class="member-role">Consultor de Negocio</div>
+        <div class="member-desc">Investigación regulatoria del sector, gestión de riesgos, análisis de costos CapEx/OpEx y presentación en el Cloud Summit.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROYECTO -->
+<section id="proyecto">
+  <div class="proyecto-header reveal">
+    <span class="section-tag">Primer proyecto</span>
+    <h2 class="section-title">Tiendas Paipa Online</h2>
+    <p class="section-sub">E-commerce de productos artesanales y agroindustriales boyacenses. Sector: Comercio electrónico.</p>
+  </div>
+
+  <div class="proyecto-grid">
+    <div class="proyecto-main reveal">
+      <div>
+        <div class="proyecto-tag">🟢 En producción</div>
+        <div class="proyecto-title">Arquitectura cloud híbrida para PyME e-commerce</div>
+        <p class="proyecto-desc">
+          Diseñamos e implementamos una infraestructura que combina Proxmox VE on-premise
+          en Paipa con Google Cloud Platform, protegida por Cloudflare y conectada mediante
+          un túnel WireGuard cifrado con ChaCha20-Poly1305.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a href="https://prestashop.monster" target="_blank" class="proyecto-link">
+            🌐 Ver sitio en vivo
+          </a>
+          <a href="https://github.com/CamiloAcosta44/cloud-summit-uptc-tiendas-paipa" target="_blank" class="proyecto-link-ghost">
+            GitHub →
+          </a>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:13px;color:var(--muted);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:16px;">Stack tecnológico</p>
+        <div class="stack-grid">
+          <div class="stack-item"><div class="stack-dot s-orange"></div><div><div class="stack-name">Proxmox VE 8</div><div class="stack-type">Hipervisor on-premise</div></div></div>
+          <div class="stack-item"><div class="stack-dot s-blue"></div><div><div class="stack-name">PrestaShop 8.1</div><div class="stack-type">E-commerce</div></div></div>
+          <div class="stack-item"><div class="stack-dot s-cyan"></div><div><div class="stack-name">MariaDB 10.6</div><div class="stack-type">Base de datos</div></div></div>
+          <div class="stack-item"><div class="stack-dot s-green"></div><div><div class="stack-name">WireGuard</div><div class="stack-type">Túnel VPN cifrado</div></div></div>
+          <div class="stack-item"><div class="stack-dot s-orange"></div><div><div class="stack-name">Cloudflare</div><div class="stack-type">CDN + WAF + SSL</div></div></div>
+          <div class="stack-item"><div class="stack-dot s-blue"></div><div><div class="stack-name">Google Cloud</div><div class="stack-type">Nube pública</div></div></div>
+          <div class="stack-item"><div class="stack-dot s-purple"></div><div><div class="stack-name">Docker Compose</div><div class="stack-type">Orquestación</div></div></div>
+          <div class="stack-item"><div class="stack-dot s-green"></div><div><div class="stack-name">Uptime Kuma</div><div class="stack-type">Monitoreo</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arch-card reveal">
+      <div class="arch-icon">🌐</div>
+      <div class="arch-title">Capa Edge</div>
+      <div class="arch-desc">Cloudflare como primera línea de defensa y entrega de contenido.</div>
+      <ul class="arch-items">
+        <li>CDN con caché de imágenes del catálogo</li>
+        <li>WAF con reglas anti-carding</li>
+        <li>Protección DDoS automática</li>
+        <li>SSL full en todo el tráfico público</li>
+      </ul>
+    </div>
+
+    <div class="arch-card reveal">
+      <div class="arch-icon">☁️</div>
+      <div class="arch-title">Capa Cloud — Google Cloud</div>
+      <div class="arch-desc">IP pública estática, reverse proxy y réplica geográfica de la BD.</div>
+      <ul class="arch-items">
+        <li>VM e2-micro southamerica-east1-b</li>
+        <li>Nginx reverse proxy + Let's Encrypt</li>
+        <li>WireGuard servidor (10.10.0.1)</li>
+        <li>Réplica MariaDB en us-central1 (Always Free)</li>
+      </ul>
+    </div>
+
+    <div class="arch-card reveal">
+      <div class="arch-icon">🏭</div>
+      <div class="arch-title">Capa Fog — Proxmox Paipa</div>
+      <div class="arch-desc">Datos soberanos en Colombia. Lógica de negocio on-premise.</div>
+      <ul class="arch-items">
+        <li>LXC1: PrestaShop + WireGuard cliente</li>
+        <li>VM2: MariaDB primaria + phpMyAdmin</li>
+        <li>LXC3: Uptime Kuma + backups + alertas</li>
+        <li>Hardware: i5 11ª gen, 16 GB RAM</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- NORMAS -->
+<section id="normas">
+  <div class="normas-inner">
+    <div class="normas-header reveal">
+      <span class="section-tag">Cumplimiento regulatorio</span>
+      <h2 class="section-title">Arquitectura que respeta la ley</h2>
+      <p class="section-sub" style="margin:16px auto 0;">
+        Cada decisión técnica responde a una obligación legal concreta del marco
+        colombiano de comercio electrónico y protección de datos.
+      </p>
+    </div>
+    <div class="normas-grid reveal">
+      <div class="norma-card">
+        <div class="norma-badge nb-green">Implementado</div>
+        <div class="norma-title">Ley 1480 + Ley 2439/2024</div>
+        <p class="norma-desc">Estatuto del Consumidor y sus modificaciones para e-commerce. Retracto de 15 días calendario, PQR con radicado y seguridad en transacciones.</p>
+        <div class="norma-controls">
+          <div class="norma-ctrl"><div class="ctrl-check">✓</div>HTTPS end-to-end con Let's Encrypt</div>
+          <div class="norma-ctrl"><div class="ctrl-check">✓</div>WAF Cloudflare anti-carding</div>
+          <div class="norma-ctrl"><div class="ctrl-check">✓</div>Logs de transacciones en MariaDB</div>
+          <div class="norma-ctrl"><div class="ctrl-check">✓</div>Módulo de retracto 15 días</div>
+        </div>
+      </div>
+      <div class="norma-card">
+        <div class="norma-badge nb-blue">Implementado</div>
+        <div class="norma-title">Ley 1581 de 2012</div>
+        <p class="norma-desc">Protección de datos personales. Los datos de clientes colombianos nunca salen del territorio nacional. Soberanía de datos garantizada.</p>
+        <div class="norma-controls">
+          <div class="norma-ctrl"><div class="ctrl-check">✓</div>BD maestra en servidor Paipa, Colombia</div>
+          <div class="norma-ctrl"><div class="ctrl-check">✓</div>UFW: acceso BD solo desde app</div>
+          <div class="norma-ctrl"><div class="ctrl-check">✓</div>phpMyAdmin con doble autenticación</div>
+          <div class="norma-ctrl"><div class="ctrl-check">✓</div>Backups con retención verificada</div>
+        </div>
+      </div>
+      <div class="norma-card">
+        <div class="norma-badge nb-orange">Parcial / Recomendado</div>
+        <div class="norma-title">DIAN + PCI-DSS</div>
+        <p class="norma-desc">Facturación electrónica obligatoria y estándar de seguridad de datos de tarjetahabientes. Arquitectura preparada para integración.</p>
+        <div class="norma-controls">
+          <div class="norma-ctrl"><div class="ctrl-check">✓</div>Sin almacenamiento de datos de tarjetas</div>
+          <div class="norma-ctrl"><div class="ctrl-check">✓</div>Pasarela PayU certificada PCI-DSS</div>
+          <div class="norma-ctrl" style="opacity:0.5;"><div class="ctrl-check" style="background:rgba(245,158,11,0.2);border-color:rgba(245,158,11,0.4);color:#F59E0B;">!</div>Facturación electrónica DIAN (pendiente)</div>
+          <div class="norma-ctrl" style="opacity:0.5;"><div class="ctrl-check" style="background:rgba(245,158,11,0.2);border-color:rgba(245,158,11,0.4);color:#F59E0B;">!</div>Registro RNBD ante SIC (pendiente)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="contact-card reveal">
+    <span class="section-tag">Contáctanos</span>
+    <div class="contact-title">¿Hablamos de<br>tu infraestructura?</div>
+    <p class="contact-sub">Somos estudiantes de Ingeniería de Sistemas de la UPTC con experiencia práctica en arquitecturas cloud híbridas para el contexto colombiano.</p>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <div class="contact-label">Startup</div>
+        <div class="contact-value">CloudCraft</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Universidad</div>
+        <div class="contact-value">UPTC — Tunja, Boyacá</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Proyecto</div>
+        <div class="contact-value">Tiendas Paipa Online</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Sitio en vivo</div>
+        <div class="contact-value"><a href="https://prestashop.monster" target="_blank" style="color:var(--cyan);text-decoration:none;">prestashop.monster</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Repositorio</div>
+        <div class="contact-value"><a href="https://github.com/CamiloAcosta44/cloud-summit-uptc-tiendas-paipa" target="_blank" style="color:var(--cyan);text-decoration:none;">GitHub / CamiloAcosta44</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Contacto</div>
+        <div class="contact-value">camiloacosta.02@uptc.edu.co</div>
+      </div>
+    </div>
+    <a href="mailto:camiloacosta.02@uptc.edu.co" class="btn-primary" style="display:inline-block;">Enviar mensaje →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Cloud<span>Craft</span></div>
+  <div class="footer-text">© 2026 CloudCraft — Cloud Summit UPTC — Grupo 6 — Tunja, Boyacá</div>
+  <div class="footer-links">
+    <a href="https://prestashop.monster" target="_blank">Proyecto en vivo</a>
+    <a href="https://github.com/CamiloAcosta44/cloud-summit-uptc-tiendas-paipa" target="_blank">GitHub</a>
+    <a href="#nosotros">Nosotros</a>
+  </div>
+</footer>
+
+<script>
+// Cursor glow
+const glow = document.getElementById('glow');
+document.addEventListener('mousemove', e => {
+  glow.style.left = e.clientX + 'px';
+  glow.style.top = e.clientY + 'px';
+});
+
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+
+// Nav active state
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 200) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + current ? '#F8FAFF' : '';
+  });
+});
+</script>
+</body>
+</html>
