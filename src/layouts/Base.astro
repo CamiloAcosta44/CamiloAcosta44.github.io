@@ -1,0 +1,22 @@
+---
+import '../styles.css';
+const { titulo = 'Camilo Acosta | Ingeniero de Sistemas', descripcion = 'Portafolio de proyectos de Camilo Acosta, Ingeniero de Sistemas.' } = Astro.props;
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{titulo}</title>
+  <meta name="description" content={descripcion} />
+</head>
+<body>
+  <header><nav>
+    <a href="/" class="brand">Camilo Acosta</a>
+    <a href="/#proyectos">Proyectos</a>
+    <a href="/#contacto">Contacto</a>
+  </nav></header>
+  <main><slot /></main>
+  <footer>© {new Date().getFullYear()} Camilo Acosta</footer>
+</body>
+</html>
