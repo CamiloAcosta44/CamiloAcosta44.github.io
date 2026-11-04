@@ -23,3 +23,13 @@ h1 { font-size:2.4rem; line-height:1.2; margin:0 0 .3em; }
 .prose pre { background:var(--code); padding:14px; border-radius:8px; overflow-x:auto; }
 .prose :not(pre) > code { background:var(--code); padding:1px 5px; border-radius:4px; }
 footer { color:var(--mut); padding-bottom:30px; font-size:.9rem; }
+
+/* Inicio estilo linktree */
+.tree { max-width:480px; margin:0 auto; padding:40px 0 20px; text-align:center; }
+.avatar { width:96px; height:96px; border-radius:50%; background:var(--acc); color:#fff; font:700 2rem/96px system-ui; margin:0 auto 14px; }
+.tree h1 { font-size:1.8rem; }
+.tree h2 { font-size:1rem; color:var(--mut); text-transform:uppercase; letter-spacing:.08em; margin:32px 0 12px; }
+.link { display:block; padding:14px 18px; margin:0 0 12px; border-radius:12px; background:var(--card); border:1px solid var(--mut); border-color:color-mix(in srgb,var(--mut) 30%,transparent); color:var(--fg); text-decoration:none; font-weight:600; transition:transform .1s; }
+.link:hover, .link:active { transform:scale(1.02); border-color:var(--acc); }
+.link.primary { background:var(--acc); border-color:var(--acc); color:#fff; }
+.link.proj { text-align:left; } .link.proj small { display:block; color:var(--mut); font-weight:400; margin-top:2px; }

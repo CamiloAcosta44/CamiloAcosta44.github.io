@@ -1,6 +1,6 @@
 ---
 import '../styles.css';
-const { titulo = 'Camilo Acosta | Ingeniero de Sistemas', descripcion = 'Portafolio de proyectos de Camilo Acosta, Ingeniero de Sistemas.' } = Astro.props;
+const { nav = true, titulo = 'Camilo Acosta | Ingeniero de Sistemas', descripcion = 'Portafolio de proyectos de Camilo Acosta, Ingeniero de Sistemas.' } = Astro.props;
 ---
 <!doctype html>
 <html lang="es">
@@ -11,11 +11,11 @@ const { titulo = 'Camilo Acosta | Ingeniero de Sistemas', descripcion = 'Portafo
   <meta name="description" content={descripcion} />
 </head>
 <body>
-  <header><nav>
+  {nav && <header><nav>
     <a href="/" class="brand">Camilo Acosta</a>
     <a href="/#proyectos">Proyectos</a>
     <a href="/#contacto">Contacto</a>
-  </nav></header>
+  </nav></header>}
   <main><slot /></main>
   <footer>© {new Date().getFullYear()} Camilo Acosta</footer>
 </body>
